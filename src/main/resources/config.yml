@@ -1,0 +1,79 @@
+# CynthiStuff - configuracion principal.
+# Colores: &a, &l, &o ... y tambien hexadecimales como &#ff88cc
+# Aplica los cambios con: /cynthistuff reload
+
+prefijo: "&d[CynthiStuff]&r "
+
+funciones:
+  misiones: true
+  mensajes-totem: true
+  mensajes-entrada: true
+  # Libros de Proteccion V y Filo VI en la mesa de trabajo.
+  crafteos: true
+
+totem:
+  # {player} = nombre del jugador
+  mensaje: "&6¡El jugador &e{player} &6ha activado un Tótem de la Inmortalidad!"
+  usar-prefijo: false
+
+entrada:
+  # Mensaje para quien no tiene uno propio (o lo ha desactivado).
+  predeterminado: "&a+ &e{player} &7ha entrado al servidor."
+  # Maximo de caracteres de un mensaje personalizado.
+  longitud-maxima: 120
+  # true: se antepone el nombre del jugador si el mensaje no contiene {player}.
+  # Evita que alguien imite mensajes de otros o del servidor.
+  exigir-nombre: true
+
+misiones:
+  # Ciclo de las diarias: horas disponibles y despues horas de descanso, sin fin.
+  horas-activas: 24
+  horas-descanso: 24
+  # Cada cuantos minutos cambian las 3 diarias (120 = 2 horas).
+  rotacion-minutos: 120
+  anunciar-rotacion: true
+  # false: matar criaturas salidas de generadores no cuenta.
+  contar-mobs-de-generador: false
+  # Mundos donde se avanza. Vacio = todos los mundos de tipo Overworld.
+  mundos: []
+  premio-especial:
+    # Misiones diarias completadas para recibir el libro (una sola vez).
+    misiones-necesarias: 100
+    nivel-proteccion: 6
+
+# Recompensa por dificultad. Formato de cada objeto: "MATERIAL cantidad".
+# Una mision de misiones.yml puede definir su propia "recompensa".
+recompensas:
+  facil:
+    experiencia: 30
+    objetos: ["BREAD 8", "TORCH 16"]
+  normal:
+    experiencia: 60
+    objetos: ["IRON_INGOT 6", "COOKED_BEEF 8"]
+  media-dificil:
+    experiencia: 150
+    objetos: ["GOLD_INGOT 8", "EMERALD 4", "DIAMOND 1"]
+  dificil:
+    experiencia: 300
+    objetos: ["DIAMOND 4", "EMERALD 8", "GOLDEN_APPLE 2"]
+
+mensajes:
+  sin-permiso: "&cNo tienes permiso."
+  solo-jugadores: "&cEste comando solo puede usarlo un jugador."
+  funcion-desactivada: "&cEsta función está desactivada."
+  recargado: "&aConfiguración recargada."
+  error-recarga: "&cNo se pudo recargar: {error}"
+  info: "&fCynthiStuff &7v{version} &8- &f/misiones&7, &f/joinmsg"
+  mision-completada: "&a¡Misión completada! &f{mision}"
+  recompensa-suelo: "&eTu inventario está lleno: parte de la recompensa está en el suelo."
+  rotacion: "&bHay nuevas misiones diarias. Usa &f/misiones"
+  descanso: "&eLas misiones diarias descansan. Las generales siguen en &f/misiones"
+  premio-especial: "&6¡{player} ha completado {total} misiones diarias y recibe un libro de Protección especial!"
+  join-estado: "&7Tu mensaje ({estado}&7): &r{mensaje}"
+  join-ayuda: "&7Usa &f/joinmsg set <mensaje>&7, &f/joinmsg reset&7 o &f/joinmsg toggle"
+  join-guardado: "&aMensaje guardado. Vista previa: &r{mensaje}"
+  join-restablecido: "&aHas vuelto al mensaje predeterminado."
+  join-activado: "&aMensaje personalizado activado."
+  join-desactivado: "&eMensaje personalizado desactivado."
+  join-largo: "&cEl mensaje supera los {max} caracteres."
+  join-vacio: "&cEl mensaje no puede estar vacío."
